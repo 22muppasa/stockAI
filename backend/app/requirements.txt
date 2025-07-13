@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+yfinance
+nltk
+feedparser
+scikit-learn
+tensorflow
+keras-tuner
