@@ -1,0 +1,17 @@
+{
+  "sha256": "24c7604edfd5afe862ddb9f9535e2fd7351f43711bfc442bca52055e15e37bcd",
+  "column": "AAPL.Close",
+  "observations": 506,
+  "warmup": 100,
+  "first_target": "2015-07-10",
+  "last_target": "2017-02-16",
+  "forecasts": 406,
+  "persistence": {
+    "mae": 1.201527,
+    "rmse": 1.725235
+  },
+  "linear": {
+    "mae": 1.213802,
+    "rmse": 1.739908
+  }
+}

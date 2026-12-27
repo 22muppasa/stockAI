@@ -1,5 +1,6 @@
 # predictor.py
 import os
+import re
 import pickle
 import yfinance as yf
 import pandas as pd
@@ -17,15 +18,17 @@ os.makedirs(MODEL_DIR, exist_ok=True)
 
 def prepare_df(ticker: str) -> pd.DataFrame:
     """Download OHLCV, merge daily sentiment."""
-    df = yf.download(ticker, start="2015-01-01", auto_adjust=False).dropna()
+    df = yf.download(ticker, start="2015-01-01", auto_adjust=False, multi_level_index=False).dropna()
     sent_map = daily_sentiment(ticker)
     df['Sentiment'] = [sent_map.get(d, 0.0) for d in df.index.date]
     return df
 
 def get_model_and_scaler(ticker: str):
     """Load cached model+scaler or train-and-cache if missing."""
-    model_path  = os.path.join(MODEL_DIR, f"{ticker}.h5")
-    scaler_path = os.path.join(MODEL_DIR, f"{ticker}_scaler.pkl")
+    if not re.fullmatch(r"[A-Z][A-Z0-9.-]{0,11}", ticker):
+        raise ValueError("Invalid symbol")
+    model_path  = os.path.join(MODEL_DIR, f"next_v2_{ticker}.keras")
+    scaler_path = os.path.join(MODEL_DIR, f"next_v2_{ticker}_scaler.pkl")
 
     if os.path.exists(model_path) and os.path.exists(scaler_path):
         # load cached

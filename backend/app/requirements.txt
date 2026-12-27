@@ -2,7 +2,8 @@ fastapi
 uvicorn[standard]
 pandas
 numpy
-yfinance
+yfinance>=0.2.54
+pydantic>=2
 nltk
 feedparser
 scikit-learn

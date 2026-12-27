@@ -1,0 +1,13 @@
+.env
+.env.*
+*.key
+*.pem
+*.csv
+__pycache__/
+*.pyc
+models/
+*.h5
+*.pkl
+*.keras
+tuner_dir/
+.venv/

@@ -3,12 +3,18 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
-from tensorflow.keras import layers, models, callbacks
+from tensorflow.keras import layers, models, callbacks, optimizers
 import keras_tuner as kt
 
 def train_and_tune_model(df: pd.DataFrame):
     FEATURES = ["Open","High","Low","Volume","Sentiment"]
-    TARGET   = "Close"
+    TARGET = "NextClose"
+    # Each label must come from the next observed trading session.
+    df = df.sort_index().copy()
+    if not df.index.is_unique or len(df) < 10:
+        raise ValueError("Need at least ten distinct sessions")
+    df[TARGET] = df["Close"].shift(-1)
+    df = df.iloc[:-1]
 
     # Chronological split
     n   = len(df)
@@ -38,7 +44,7 @@ def train_and_tune_model(df: pd.DataFrame):
             layers.Dropout(drop),
             layers.Dense(1)
         ])
-        m.compile(optimizer=models.optimizers.Adam(learning_rate=lr), loss='mse')
+        m.compile(optimizer=optimizers.Adam(learning_rate=lr), loss='mse')
         return m
 
     tuner = kt.BayesianOptimization(
